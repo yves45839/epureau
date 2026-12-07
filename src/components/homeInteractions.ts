@@ -1,6 +1,7 @@
 import { mountCarousels } from "../../public/maquette/carousels.js";
 import {uiText} from "@/content/ui-english";
 import { domaines } from "@/content/site";
+import { hygieneTopics } from "@/content/hygiene-topics";
 
 /** Interactions de la maquette validée, limitées à l'accueil et nettoyées au départ. */
 export function mountHomeInteractions(root: HTMLElement, language:"fr"|"en"="fr") {
@@ -126,7 +127,14 @@ export function mountHomeInteractions(root: HTMLElement, language:"fr"|"en"="fr"
     focusAfterClose = link;
     q("#dialog-title").textContent = ui(service.titre);
     q("#dialog-description").textContent = ui(service.texte);
-    q("#dialog-points").replaceChildren(...points[index].map(text => { const span = document.createElement("span"); span.textContent = ui(text); return span; }));
+    q("#dialog-points").replaceChildren(...(selectedService === "hygiene"
+      ? hygieneTopics.map(topic => {
+        const anchor = document.createElement("a");
+        anchor.textContent = ui(topic.label);
+        anchor.href = `/${language}/hygiene-institutionnelle#${topic.id}`;
+        return anchor;
+      })
+      : points[index].map(text => { const span = document.createElement("span"); span.textContent = ui(text); return span; })));
     q<HTMLAnchorElement>("#dialog-page").href = "/"+language+service.lien;
     dialog.setAttribute("aria-labelledby", "dialog-title");
     previousOverflow = document.body.style.overflow;
@@ -139,6 +147,9 @@ export function mountHomeInteractions(root: HTMLElement, language:"fr"|"en"="fr"
     target.focus({ preventScroll: true });
   });
   on(q(".dialog-close"), "click", () => dialog.close());
+  on(q("#dialog-points"), "click", event => {
+    if (event.target instanceof Element && event.target.closest("a") && !(event as MouseEvent).ctrlKey && !(event as MouseEvent).metaKey) dialog.close();
+  });
   on(dialog, "click", event => {
     if (event.target !== dialog) return;
     const click = event as MouseEvent;

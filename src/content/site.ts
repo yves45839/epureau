@@ -120,7 +120,7 @@ export const domaines = [
   {
     titre: "Hygiène institutionnelle",
     texte:
-      "Hôpitaux, hôtels, cuisines professionnelles, buanderies et pressings : produits, dosage et expertise.",
+      "Hygiène du linge, des locaux et des cuisines professionnelles.",
     lien: "/hygiene-institutionnelle",
     lienTexte: "Nos solutions",
     image: "/images/dom-hygiene.jpg",

@@ -296,9 +296,9 @@
       },
       {
         "key": "f002",
-        "label": "lead — Hôpitaux, hôtels, cuisines professionnelles, buanderies et pressi",
+        "label": "Présentation courte",
         "type": "long",
-        "value": "Hôpitaux, hôtels, cuisines professionnelles, buanderies et pressings : produits, dosage et expertise."
+        "value": "Hygiène du linge, des locaux et des cuisines professionnelles."
       },
       {
         "key": "f003",
@@ -308,9 +308,9 @@
       },
       {
         "key": "f004",
-        "label": "Texte — Grâce à son partenariat avec les leaders mondiaux de l'hygiène, E",
+        "label": "Présentation — Notre expertise",
         "type": "long",
-        "value": "Grâce à son partenariat avec les leaders mondiaux de l'hygiène, EPUREAU Côte d’Ivoire optimise la propreté, la sécurité sanitaire et alimentaire ainsi que les coûts d'exploitation, tout en garantissant la conformité aux normes les plus exigeantes."
+        "value": "Chez EPUREAU Côte d’Ivoire, nous accompagnons les professionnels dans la mise en place de solutions d'hygiène et de nettoyage adaptées aux exigences de leurs activités. Notre expertise couvre notamment l'entretien du linge professionnel, l'hygiène des cuisines professionnelles ainsi que le nettoyage et la désinfection des établissements."
       },
       {
         "key": "f005",
@@ -338,9 +338,9 @@
       },
       {
         "key": "f009",
-        "label": "texte — Nos techniciens réalisent l'audit de vos protocoles et vous propo",
+        "label": "Contact — Accompagnement",
         "type": "long",
-        "value": "Nos techniciens réalisent l'audit de vos protocoles et vous proposent les équipements de dosage adaptés."
+        "value": "Nos équipes vous accompagnent dans le choix des produits, leur dosage et les bonnes pratiques d’hygiène adaptées à votre établissement."
       },
       {
         "key": "f010",
@@ -350,9 +350,9 @@
       },
       {
         "key": "f011",
-        "label": "texte — Lavage professionnel, détachage, désinfection, décontamination, a",
+        "label": "Résumé — Entretien du linge",
         "type": "text",
-        "value": "Lavage professionnel, détachage, désinfection, décontamination, assouplissants."
+        "value": "Lavage, détachage, désinfection et optimisation du dosage."
       },
       {
         "key": "f012",
@@ -362,9 +362,9 @@
       },
       {
         "key": "f013",
-        "label": "texte — Sols, sanitaires, surfaces et désinfection.",
+        "label": "Résumé — Hygiène des locaux",
         "type": "text",
-        "value": "Sols, sanitaires, surfaces et désinfection."
+        "value": "Nettoyage des sols, des surfaces et des sanitaires, y compris en milieu de santé."
       },
       {
         "key": "f014",
@@ -374,9 +374,69 @@
       },
       {
         "key": "f015",
-        "label": "texte — Vaisselle, surfaces, dégraissants, désinfection.",
+        "label": "Résumé — Cuisines professionnelles",
         "type": "text",
-        "value": "Vaisselle, surfaces, dégraissants, désinfection."
+        "value": "Nettoyage, dégraissage et désinfection adaptés aux environnements alimentaires."
+      },
+      {
+        "key": "f016",
+        "label": "Présentation — Produits et accompagnement",
+        "type": "long",
+        "value": "Nous mettons à disposition des produits professionnels, des solutions techniques et un accompagnement adapté aux besoins de chaque structure. En collaboration avec des marques internationales reconnues, nous aidons les hôtels, restaurants, établissements de santé, industries et collectivités à maintenir un environnement propre, sain et sécurisé et à améliorer leurs pratiques d’hygiène au quotidien."
+      },
+      {
+        "key": "f020",
+        "label": "Linge — Titre",
+        "type": "text",
+        "value": "Hygiène du linge et blanchisserie"
+      },
+      {
+        "key": "f021",
+        "label": "Linge — Présentation",
+        "type": "long",
+        "value": "La qualité du linge contribue directement au confort des clients et à l'image d'un établissement. Dans les hôtels, hôpitaux, industries et blanchisseries professionnelles, son traitement nécessite des produits adaptés et une maîtrise des différentes étapes du processus de lavage.\n\nEPUREAU Côte d’Ivoire propose des solutions professionnelles destinées à optimiser le traitement du linge, de son lavage à sa finition, en tenant compte de la nature des textiles et des exigences de chaque activité."
+      },
+      {
+        "key": "f022",
+        "label": "Linge — Prestations (une par ligne)",
+        "type": "long",
+        "value": "Lavage du linge : des produits lessiviels adaptés aux besoins des blanchisseries et aux différents types de textiles.\nDétachage et blanchiment : des solutions spécifiques pour éliminer les taches et maintenir la blancheur et la propreté du linge.\nDésinfection du linge : des produits adaptés aux exigences d'hygiène des établissements concernés.\nFinition et entretien : des solutions contribuant à améliorer la qualité du linge après lavage.\nOptimisation du dosage : des recommandations permettant de maîtriser les consommations de produits et d'améliorer les coûts d'exploitation.\nAssistance technique et suivi : un accompagnement dans l'utilisation des solutions et le suivi des installations, selon les prestations convenues."
+      },
+      {
+        "key": "f023",
+        "label": "Locaux — Titre",
+        "type": "text",
+        "value": "Hygiène des locaux et des établissements de santé"
+      },
+      {
+        "key": "f024",
+        "label": "Locaux — Présentation",
+        "type": "long",
+        "value": "L'entretien des locaux et la maîtrise de l'hygiène sont indispensables au bon fonctionnement des établissements recevant du public, des entreprises et des structures sanitaires.\n\nNous apportons notamment notre expertise aux établissements de santé, où la maîtrise de l'hygiène des surfaces, des sols et des espaces communs représente un enjeu majeur dans la prévention des risques sanitaires."
+      },
+      {
+        "key": "f025",
+        "label": "Locaux — Prestations (une par ligne)",
+        "type": "long",
+        "value": "Nettoyage des surfaces et des locaux : des produits adaptés à l'entretien des bureaux, chambres, espaces communs et autres zones de travail.\nEntretien des sols : des solutions permettant de nettoyer et d'entretenir différents types de revêtements.\nNettoyage et désinfection des sanitaires : des produits destinés à l'entretien des toilettes, salles d'eau et espaces sanitaires.\nDésinfection des surfaces : des solutions adaptées aux besoins des établissements et aux protocoles d'hygiène applicables.\nHygiène des établissements de santé : des produits adaptés aux différents environnements hospitaliers et à leurs exigences spécifiques.\nConseil et accompagnement : une assistance dans le choix des produits, leur dosage et leurs conditions d'utilisation."
+      },
+      {
+        "key": "f026",
+        "label": "Cuisines — Titre",
+        "type": "text",
+        "value": "Hygiène et nettoyage des cuisines professionnelles"
+      },
+      {
+        "key": "f027",
+        "label": "Cuisines — Présentation",
+        "type": "long",
+        "value": "Dans les restaurants, hôtels, collectivités et établissements de restauration, l'hygiène des cuisines constitue un enjeu essentiel pour la sécurité alimentaire et la qualité des prestations.\n\nEPUREAU Côte d’Ivoire accompagne les professionnels dans l'entretien et l'hygiène de leurs cuisines grâce à des solutions adaptées aux différentes surfaces, équipements et zones de travail."
+      },
+      {
+        "key": "f028",
+        "label": "Cuisines — Prestations (une par ligne)",
+        "type": "long",
+        "value": "Nettoyage et dégraissage : des solutions adaptées à l'élimination des graisses, des résidus alimentaires et des salissures sur les équipements et surfaces de cuisine.\nEntretien des sols et surfaces : des produits destinés au nettoyage des plans de travail, sols, murs et autres surfaces lavables.\nHygiène des équipements : des solutions pour l'entretien des matériels et équipements utilisés dans les cuisines professionnelles.\nHygiène et désinfection : des produits adaptés aux différentes zones et aux exigences d'hygiène des environnements alimentaires, notamment pour les surfaces en contact avec les aliments lorsque leur usage est prévu à cet effet.\nAccompagnement technique : des conseils sur le choix des produits, leur utilisation et les bonnes pratiques d'hygiène."
       }
     ]
   },
@@ -1434,7 +1494,7 @@
         "key": "f047",
         "label": "Texte — Produits, équipements de dosage et expertise technique",
         "type": "text",
-        "value": "Produits, équipements de dosage et expertise technique"
+        "value": "Hygiène du linge, des locaux et des cuisines professionnelles."
       },
       {
         "key": "f048",
@@ -1782,7 +1842,7 @@
         "key": "f128",
         "label": "description — Produits, équipements de dosage et expertise technique",
         "type": "text",
-        "value": "Produits, équipements de dosage et expertise technique"
+        "value": "Hygiène du linge, des locaux et des cuisines professionnelles."
       },
       {
         "key": "f129",
