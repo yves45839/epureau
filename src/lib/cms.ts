@@ -17,7 +17,7 @@ import { notFound } from "next/navigation";
 import { customPagePath } from "@/content/page-builder";
 import { productHidden } from "@/content/product-visibility";
 import { updatedIndustryDocument } from "@/content/industry-labels";
-import { sia2026VideoUrl } from "@/content/video-subtitles";
+import { sia2026VideoUrl, presentationVideoUrl } from "@/content/video-subtitles";
 
 export const pageDefinitions = definitions as PageDefinition[];
 export const sectionNames: Record<string,string> = { dashboard:"Vue d’ensemble",requests:"Demandes & réclamations",pages:"Pages du site",announcements:"Annonces d’accueil",projects:"Réalisations",products:"Produits",media:"Médiathèque",brochures:"Brochures",blog:"Blog",settings:"Paramètres",users:"Utilisateurs",audience:"Audience",audit:"Journal des accès" };
@@ -36,9 +36,10 @@ export function seeds(section:string):Entry<Document>[] {
  if(section==="projects")return realisations.map((r,i)=>document(r.slug,r.nom,{nom:r.nom,client:r.client,type:r.type,debit:r.debit,unite:r.unite,image:r.image,texte:r.texte},i));
  if(section==="products")return [...importedProducts.map((p,i)=>document(p.slug,p.data.nom,p.data,i)),...productSamples.filter(p=>!importedProducts.some(imported=>imported.slug===p.slug)).map((p,i)=>document(p.slug,p.data.nom,p.data,i+importedProducts.length)),...produits.map((p,i)=>document(p.slug,p.nom,{nom:p.nom,marque:p.marque,gamme:p.gamme,usage:p.usage,secteurs:p.secteurs,forme:p.forme,points:p.points,image:p.image,texte:p.texte},i+importedProducts.length+productSamples.length))];
  if(section==="media")return [
-  document("video-sia-2026","EPUREAU · SIA 2026",{title:"EPUREAU · SIA 2026",type:"video",url:sia2026VideoUrl,image:"/images/videos/epureau-sia-2026.jpg",album:"Vidéos",description:"",homeFeatured:"oui"},0),
-  ...galerie.map((g,i)=>document("photo-"+(i+1),g.legende,{title:g.legende,type:"photo",url:g.image,image:g.image,album:"Chantiers",description:""},i)),
-  ...videos.map((v,i)=>document("video-"+(i+1),v.titre,{title:v.titre,type:"video",url:"",image:v.vignette,album:"Vidéos",description:v.sous},i+galerie.length)),
+  document("video-presentation","EPUREAU · Film de présentation",{title:"EPUREAU · Film de présentation",type:"video",url:presentationVideoUrl,image:"/images/videos/epureau-presentation.jpg",album:"Vidéos",description:"",homeFeatured:"oui"},0),
+  document("video-sia-2026","EPUREAU · SIA 2026",{title:"EPUREAU · SIA 2026",type:"video",url:sia2026VideoUrl,image:"/images/videos/epureau-sia-2026.jpg",album:"Vidéos",description:"",homeFeatured:"non"},1),
+  ...galerie.map((g,i)=>document("photo-"+(i+1),g.legende,{title:g.legende,type:"photo",url:g.image,image:g.image,album:"Chantiers",description:""},i+2)),
+  ...videos.map((v,i)=>document("video-"+(i+1),v.titre,{title:v.titre,type:"video",url:"",image:v.vignette,album:"Vidéos",description:v.sous},i+galerie.length+2)),
  ];
  if(section==="brochures")return brochures.map((b,i)=>document("brochure-"+(i+1),b.titre,{title:b.titre,url:b.fichier,description:b.sous},i));
  if(section==="settings")return [document("societe","Paramètres du site",{...societe,notificationEmails:destinataires.join(", "),...reseaux,legal:"",privacy:"",blogEnabled:"non"},0)];
