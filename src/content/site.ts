@@ -142,13 +142,13 @@ export const domaines = [
 export const realisations = [
   {
     slug: "eurolait",
-    type: "STEP · physico-chimique",
+    type: "STEP · physico-chimique (DAF)",
     debit: "270",
     unite: "m³ / jour",
     nom: "EUROLAIT",
     client: "Client : EUROLAIT — Abidjan",
     texte:
-      "Traitement des eaux usées d'un site industriel à forte charge, par procédé physico-chimique. Études, installation des équipements et mise en service opérationnelle.",
+      "Station de traitement des eaux usées industrielles par procédé physico-chimique (DAF).",
     image: "/maquette/images/projets/eurolait.jpg",
   },
   {
@@ -159,18 +159,18 @@ export const realisations = [
     nom: "CHR D’ADZOPÉ",
     client: "Client : AGENTIS / SEG — Adzopé",
     texte:
-      "Traitement des eaux usées hospitalières d'un établissement de 200 lits, dimensionné pour répondre aux exigences sanitaires et environnementales du site.",
+      "Station de traitement des eaux usées domestiques d’un établissement hospitalier de 200 lits.",
     image: "/maquette/images/projets/chr-adzope.jpg",
   },
   {
     slug: "pisam",
     type: "STEP modulaire · MBBR",
-    debit: "60",
+    debit: "87",
     unite: "m³ / jour",
     nom: "PISAM",
     client: "Client : PISAM — Abidjan",
     texte:
-      "Station modulaire à procédé biologique Moving Bed Biofilm Reactor, reconnu pour sa performance et sa compacité. Études, travaux préparatoires, installation et mise en service.",
+      "Station modulaire de traitement des eaux usées domestiques par procédé biologique Moving Bed Biofilm Reactor, reconnue pour sa compacité.",
     image: "/maquette/images/projets/pisam.jpg",
   },
   {
@@ -186,13 +186,13 @@ export const realisations = [
   },
   {
     slug: "garden-center",
-    type: "Prétraitement · dessablage",
-    debit: "—",
-    unite: "sur mesure",
+    type: "Station de relevage · eaux usées urbaines",
+    debit: "3060",
+    unite: "m³ / heure",
     nom: "GARDEN CENTER",
     client: "Client : GARDEN CENTER — Abidjan",
     texte:
-      "Ouvrages de prétraitement et de dessablage, conçus et installés pour sécuriser le rejet et faciliter l'exploitation du site.",
+      "Station de relevage des eaux usées urbaines.",
     image: "/maquette/images/projets/garden-center.jpg",
   },
 ];
@@ -208,21 +208,21 @@ export const etapes = [
     cle: "Étape 1 — Bureau d'études",
     titre: "Conception",
     texte:
-      "Le bureau d'études étudie et conçoit des installations répondant aux besoins du client, tout en respectant les normes en vigueur.",
-    points: ["Analyse de l'effluent", "Dimensionnement", "Choix du procédé", "Conformité aux normes"],
+      "Le bureau d'études analyse et conçoit des installations répondant aux besoins de chaque client, tout en respectant les normes en vigueur.",
+    points: ["Analyse de l'effluent", "Choix du procédé", "Dimensionnement"],
   },
   {
-    cle: "Étape 2 — Équipes de terrain",
+    cle: "Étape 2 — Équipe Travaux",
     titre: "Réalisation",
     texte:
-      "Les équipes de terrain assurent le suivi de l'ensemble des étapes inhérentes à la réalisation du projet, en gardant la maîtrise du début à la fin des travaux.",
+      "L’équipe Travaux assure le suivi des différentes étapes de réalisation du projet et veille à la bonne exécution des travaux, de leur démarrage à leur achèvement.",
     points: ["Travaux préparatoires", "Génie civil", "Installation des équipements"],
   },
   {
     cle: "Étape 3 — Livraison clés en main",
     titre: "Mise en service",
     texte:
-      "Nous effectuons différents tests et réglages des procédés mis en œuvre afin de garantir les performances attendues. Pendant l'exploitation, nous mettons à disposition les produits NALCO et les réactifs de laboratoire nécessaires.",
+      "Nous réalisons les essais, les réglages et l’optimisation des procédés afin d’assurer le bon fonctionnement des installations et de garantir les performances attendues.",
     points: ["Tests & réglages", "Rejet conforme", "Suivi d'exploitation"],
   },
 ];

@@ -21,14 +21,19 @@ export default async function NotreExpertise() {
   const values = await pageValues("ingenierie-notre-expertise");
   const ui=await siteText();
   const t = (id: string, fallback: string) => ui(values[id] ?? fallback);
+  const stageIds=["conception","realisation","mise-en-service"];
+  const stages=etapes.map((stage,index)=>{
+    const field=(offset:number)=>"f"+String(20+index*4+offset).padStart(3,"0");
+    return {id:stageIds[index],cle:t(field(0),stage.cle),titre:t(field(1),stage.titre),texte:t(field(2),stage.texte),points:t(field(3),stage.points.join("\n")).split("\n").filter(Boolean)};
+  });
 
 const services = [
   { icone: "search", titre: t("f008", "Audit et diagnostic"), texte: t("f009", "Analyse de l'effluent, mesures sur site et diagnostic des ouvrages existants.") },
-  { icone: "chart", titre: t("f010", "Études et dimensionnement"), texte: t("f011", "Note de calcul, choix du procédé et dimensionnement des ouvrages.") },
-  { icone: "wrench", titre: t("f012", "Travaux et installation"), texte: t("f013", "Génie civil, montage des équipements et raccordements, sous notre maîtrise.") },
-  { icone: "droplet", titre: t("f014", "Mise en service"), texte: t("f015", "Tests, réglages des procédés et contrôle des performances de rejet.") },
-  { icone: "boxes", titre: t("f016", "Exploitation et réactifs"), texte: t("f017", "Fourniture des produits NALCO et des réactifs de laboratoire nécessaires.") },
-  { icone: "users", titre: t("f018", "Formation des équipes"), texte: t("f019", "Transfert de compétences aux exploitants du site et suivi analytique.") },
+  { icone: "chart", titre: t("f010", "Études et dimensionnement"), texte: t("f011", "Notes de calculs, choix du procédé et dimensionnement des ouvrages.") },
+  { icone: "wrench", titre: t("f012", "Travaux et installation"), texte: t("f013", "Génie civil, montage des équipements et raccordements hydrauliques et électriques.") },
+  { icone: "droplet", titre: t("f014", "Mise en service"), texte: t("f015", "Nous réalisons les essais, les réglages et l’optimisation des procédés afin d’assurer le bon fonctionnement des installations et de garantir les performances attendues.") },
+  { icone: "boxes", titre: t("f016", "Exploitation et réactifs"), texte: t("f017", "Selon les besoins, des produits NALCO peuvent être utilisés lors de la mise en service. Pour la suite de l’exploitation, une proposition est soumise au client ; après son accord, une cotation lui est transmise.") },
+  { icone: "users", titre: t("f018", "Formation des équipes"), texte: t("f019", "Transfert de compétences aux exploitants et assistance à la prise en main des équipements.") },
 ];
 
   return <PageSections page="ingenierie-notre-expertise" values={values}>
@@ -43,8 +48,8 @@ const services = [
           <div className="process">
             <div className="steps">
               <span className="line" />
-              {etapes.map((e, i) => (
-                <article className={`step${i === 0 ? " on" : ""}`} key={e.titre} data-stage={i + 1}>
+              {stages.map((e, i) => (
+                <article className={`step${i === 0 ? " on" : ""} service-topic`} id={e.id} key={e.id} data-stage={i + 1}>
                   <span className="k"><UiText text={e.cle} /></span>
                   <h3><UiText text={e.titre} /></h3>
                   <p><UiText text={e.texte} /></p>
@@ -86,8 +91,8 @@ const services = [
         </div>
       </section>
 <BandeAppel
-        titre={t("f006", "Une station à concevoir, à réhabiliter ou à mettre aux normes ?")}
-        texte={t("f007", "Transmettez-nous la nature de l'effluent, le débit et vos contraintes de site : nous revenons avec une proposition chiffrée.")}
+        titre={t("f006", "Une station à concevoir ou à réhabiliter ?")}
+        texte={t("f007", "Transmettez-nous les caractéristiques de votre effluent, le débit à traiter et vos contraintes de site : nous vous proposerons une solution adaptée et chiffrée.")}
       />
 </PageSections>;
 }

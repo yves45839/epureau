@@ -66,7 +66,7 @@ export default async function NosRealisations() {
           </div>
         </div>
       </section>
-<BandeAppel />
+<BandeAppel titre={t("f009", "Une station à concevoir ou à réhabiliter ?")} texte={t("f010", "Transmettez-nous les caractéristiques de votre effluent, le débit à traiter et vos contraintes de site : nous vous proposerons une solution adaptée et chiffrée.")} />
 </PageSections>;
 }
 

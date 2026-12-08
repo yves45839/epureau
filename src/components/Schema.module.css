@@ -1,0 +1,16 @@
+.diagram{min-width:0;margin:0;padding:28px;border-radius:18px;background:linear-gradient(140deg,#14265d,#081d38);color:#fff;box-shadow:0 18px 50px #0d28501a}
+.diagram figcaption>span{display:block;color:#88def2;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.diagram h3{margin:10px 0 24px;color:#fff;font-size:22px;line-height:1.3}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.flow>li{position:relative;display:flex;gap:14px;align-items:center;padding:15px;background:#ffffff09;border:1px solid #ffffff26;border-radius:9px;min-width:0}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:32px;bottom:-21px;height:20px;width:2px;background:linear-gradient(#24bfe1,transparent);animation:flow 2.4s ease-in-out infinite}
+.flow h4{color:#fff;font-size:15px;line-height:1.4;margin:0}
+.flow p{color:#c7d8e7;font-size:12px;line-height:1.5;margin:4px 0 0;text-align:left}
+.number{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#25bade20;color:#8ce9ff;font-size:11px;font-weight:700}
+.flow>.options{align-items:flex-start}.options>div{min-width:0;flex:1}
+.paths{display:grid;gap:10px;margin-top:12px}.paths>div{padding:11px;border-left:2px solid #25bade;background:#ffffff06}.paths b{display:block;font-size:13px;line-height:1.4;color:#a5eaff}
+.flow>.result{border-color:#4cce9e65;background:#25b98b15}.result .number{color:#8ff0c9;background:#25b98b25}
+.note{font-size:11px;line-height:1.65;color:#b4c8dc;margin:20px 0 0;text-align:left}
+@keyframes flow{50%{opacity:.35}}
+@media(max-width:480px){.diagram{padding:20px 16px}.flow>li{padding:12px;gap:10px}.diagram h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.flow>li:not(:last-child)::after{animation:none}}

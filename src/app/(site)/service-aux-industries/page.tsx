@@ -1,4 +1,4 @@
-import {siteText, localizedMetadata} from "@/lib/site-language";
+import {siteText, siteLanguage, localizedMetadata} from "@/lib/site-language";
 import UiText from "@/components/UiText";
 import PageSections from "@/components/PageSections";
 import { pageValues } from "@/lib/cms";
@@ -21,6 +21,7 @@ const baseMetadata: Metadata = {
 export default async function Industries() {
   const values = await pageValues("service-aux-industries");
   const ui=await siteText();
+  const prefix="/"+await siteLanguage();
   const t = (id: string, fallback: string) => ui(values[id] ?? fallback);
 
 const secteurs = [
@@ -58,7 +59,7 @@ const speciaux = [
         titre={t("f001", "Une équipe technique chevronnée au service de votre production")}
         lead={t("f002", "EPUREAU Côte d’Ivoire est une société de services : nous prenons en charge les optimisations dans nos spécialités pendant que vous vous concentrez sur votre production.")}
       />
-<section className="sec">
+<section className="sec service-topic" id="produits-formules">
         <div className="wrap">
           <div className="sec-head rv">
             <span className="eyebrow">{t("f003", "Application de produits formulés")}</span>
@@ -76,9 +77,14 @@ const speciaux = [
             <Link className="btn btn-primary" href="/contact">{t("f006", "Demander une cotation ")}<Icon name="arrow" />
             </Link>
           </div>
+          <div className="service-topic utility-detail" id="utilites-industrielles">
+            <h2 className="title">{t("f023", "Utilités industrielles")}</h2>
+            <p className="lead">{t("f024", "Traitement des eaux de chaudières, des tours de refroidissement et des circuits fermés : nos équipes vous accompagnent dans le dosage, le suivi analytique et l’optimisation de vos installations.")}</p>
+            <Link className="btn btn-ghost" href={`${prefix}/negoce?marque=NALCO#catalogue`}>{t("f025", "Découvrir les produits NALCO")}<Icon name="arrow"/></Link>
+          </div>
         </div>
       </section>
-<section className="sec alt">
+<section className="sec alt service-topic" id="nettoyage-industriel">
         <div className="wrap">
           <div className="sec-head rv">
             <span className="eyebrow vert">{t("f007", "ECOLAB Food & Beverage · services spéciaux")}</span>

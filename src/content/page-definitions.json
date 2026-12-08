@@ -477,15 +477,15 @@
       },
       {
         "key": "f006",
-        "label": "titre — Une station à concevoir, à réhabiliter ou à mettre aux normes ?",
-        "type": "text",
-        "value": "Une station à concevoir, à réhabiliter ou à mettre aux normes ?"
+        "label": "Une station à concevoir ou à réhabiliter ?",
+        "type": "long",
+        "value": "Une station à concevoir ou à réhabiliter ?"
       },
       {
         "key": "f007",
-        "label": "texte — Transmettez-nous la nature de l'effluent, le débit et vos contrai",
+        "label": "Transmettez-nous les caractéristiques de votre effluent, le débit à traiter",
         "type": "long",
-        "value": "Transmettez-nous la nature de l'effluent, le débit et vos contraintes de site : nous revenons avec une proposition chiffrée."
+        "value": "Transmettez-nous les caractéristiques de votre effluent, le débit à traiter et vos contraintes de site : nous vous proposerons une solution adaptée et chiffrée."
       },
       {
         "key": "f008",
@@ -507,9 +507,9 @@
       },
       {
         "key": "f011",
-        "label": "texte — Note de calcul, choix du procédé et dimensionnement des ouvrages.",
-        "type": "text",
-        "value": "Note de calcul, choix du procédé et dimensionnement des ouvrages."
+        "label": "Notes de calculs, choix du procédé et dimensionnement des ouvrages.",
+        "type": "long",
+        "value": "Notes de calculs, choix du procédé et dimensionnement des ouvrages."
       },
       {
         "key": "f012",
@@ -519,9 +519,9 @@
       },
       {
         "key": "f013",
-        "label": "texte — Génie civil, montage des équipements et raccordements, sous notre",
-        "type": "text",
-        "value": "Génie civil, montage des équipements et raccordements, sous notre maîtrise."
+        "label": "Génie civil, montage des équipements et raccordements hydrauliques et élect",
+        "type": "long",
+        "value": "Génie civil, montage des équipements et raccordements hydrauliques et électriques."
       },
       {
         "key": "f014",
@@ -531,9 +531,9 @@
       },
       {
         "key": "f015",
-        "label": "texte — Tests, réglages des procédés et contrôle des performances de reje",
-        "type": "text",
-        "value": "Tests, réglages des procédés et contrôle des performances de rejet."
+        "label": "Nous réalisons les essais, les réglages et l’optimisation des procédés afin",
+        "type": "long",
+        "value": "Nous réalisons les essais, les réglages et l’optimisation des procédés afin d’assurer le bon fonctionnement des installations et de garantir les performances attendues."
       },
       {
         "key": "f016",
@@ -543,9 +543,9 @@
       },
       {
         "key": "f017",
-        "label": "texte — Fourniture des produits NALCO et des réactifs de laboratoire néce",
-        "type": "text",
-        "value": "Fourniture des produits NALCO et des réactifs de laboratoire nécessaires."
+        "label": "Selon les besoins, des produits NALCO peuvent être utilisés lors de la mise",
+        "type": "long",
+        "value": "Selon les besoins, des produits NALCO peuvent être utilisés lors de la mise en service. Pour la suite de l’exploitation, une proposition est soumise au client ; après son accord, une cotation lui est transmise."
       },
       {
         "key": "f018",
@@ -555,9 +555,81 @@
       },
       {
         "key": "f019",
-        "label": "texte — Transfert de compétences aux exploitants du site et suivi analyti",
+        "label": "Transfert de compétences aux exploitants et assistance à la prise en main d",
+        "type": "long",
+        "value": "Transfert de compétences aux exploitants et assistance à la prise en main des équipements."
+      },
+      {
+        "key": "f020",
+        "label": "Étape 1 — Repère",
         "type": "text",
-        "value": "Transfert de compétences aux exploitants du site et suivi analytique."
+        "value": "Étape 1 — Bureau d'études"
+      },
+      {
+        "key": "f021",
+        "label": "Étape 1 — Titre",
+        "type": "text",
+        "value": "Conception"
+      },
+      {
+        "key": "f022",
+        "label": "Étape 1 — Description",
+        "type": "long",
+        "value": "Le bureau d'études analyse et conçoit des installations répondant aux besoins de chaque client, tout en respectant les normes en vigueur."
+      },
+      {
+        "key": "f023",
+        "label": "Étape 1 — Points (un par ligne)",
+        "type": "long",
+        "value": "Analyse de l'effluent\nChoix du procédé\nDimensionnement"
+      },
+      {
+        "key": "f024",
+        "label": "Étape 2 — Repère",
+        "type": "text",
+        "value": "Étape 2 — Équipe Travaux"
+      },
+      {
+        "key": "f025",
+        "label": "Étape 2 — Titre",
+        "type": "text",
+        "value": "Réalisation"
+      },
+      {
+        "key": "f026",
+        "label": "Étape 2 — Description",
+        "type": "long",
+        "value": "L’équipe Travaux assure le suivi des différentes étapes de réalisation du projet et veille à la bonne exécution des travaux, de leur démarrage à leur achèvement."
+      },
+      {
+        "key": "f027",
+        "label": "Étape 2 — Points (un par ligne)",
+        "type": "long",
+        "value": "Travaux préparatoires\nGénie civil\nInstallation des équipements"
+      },
+      {
+        "key": "f028",
+        "label": "Étape 3 — Repère",
+        "type": "text",
+        "value": "Étape 3 — Livraison clés en main"
+      },
+      {
+        "key": "f029",
+        "label": "Étape 3 — Titre",
+        "type": "text",
+        "value": "Mise en service"
+      },
+      {
+        "key": "f030",
+        "label": "Étape 3 — Description",
+        "type": "long",
+        "value": "Nous réalisons les essais, les réglages et l’optimisation des procédés afin d’assurer le bon fonctionnement des installations et de garantir les performances attendues."
+      },
+      {
+        "key": "f031",
+        "label": "Étape 3 — Points (un par ligne)",
+        "type": "long",
+        "value": "Tests & réglages\nRejet conforme\nSuivi d'exploitation"
       }
     ]
   },
@@ -613,6 +685,18 @@
         "label": "Texte — Demander une cotation",
         "type": "text",
         "value": "Demander une cotation "
+      },
+      {
+        "key": "f009",
+        "label": "Une station à concevoir ou à réhabiliter ?",
+        "type": "long",
+        "value": "Une station à concevoir ou à réhabiliter ?"
+      },
+      {
+        "key": "f010",
+        "label": "Transmettez-nous les caractéristiques de votre effluent, le débit à tr",
+        "type": "long",
+        "value": "Transmettez-nous les caractéristiques de votre effluent, le débit à traiter et vos contraintes de site : nous vous proposerons une solution adaptée et chiffrée."
       }
     ]
   },
@@ -946,6 +1030,24 @@
         "label": "alt — Cuves et circuits de fabrication",
         "type": "text",
         "value": "Cuves et circuits de fabrication"
+      },
+      {
+        "key": "f023",
+        "label": "Utilités industrielles",
+        "type": "text",
+        "value": "Utilités industrielles"
+      },
+      {
+        "key": "f024",
+        "label": "Traitement des eaux de chaudières, des tours de refroidissement et des",
+        "type": "long",
+        "value": "Traitement des eaux de chaudières, des tours de refroidissement et des circuits fermés : nos équipes vous accompagnent dans le dosage, le suivi analytique et l’optimisation de vos installations."
+      },
+      {
+        "key": "f025",
+        "label": "Découvrir les produits NALCO",
+        "type": "text",
+        "value": "Découvrir les produits NALCO"
       }
     ]
   },

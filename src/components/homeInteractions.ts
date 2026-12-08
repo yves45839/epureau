@@ -1,7 +1,7 @@
 import { mountCarousels } from "../../public/maquette/carousels.js";
 import {uiText} from "@/content/ui-english";
 import { domaines } from "@/content/site";
-import { hygieneTopics } from "@/content/hygiene-topics";
+import { serviceTopics } from "@/content/service-topics";
 
 /** Interactions de la maquette validée, limitées à l'accueil et nettoyées au départ. */
 export function mountHomeInteractions(root: HTMLElement, language:"fr"|"en"="fr") {
@@ -113,7 +113,6 @@ export function mountHomeInteractions(root: HTMLElement, language:"fr"|"en"="fr"
   })();
 
   const serviceKeys = ["ingenierie", "industries", "hygiene", "produits"];
-  const points = [["Conception", "Réalisation", "Mise en service"], ["Produits formulés", "Utilités industrielles", "Nettoyage industriel"], ["Entretien du linge", "Hygiène des locaux", "Cuisines professionnelles"], ["NALCO", "ECOLAB", "Commodités & réactifs"]];
   const dialog = q<HTMLDialogElement>("#service-dialog");
   let selectedService = "";
   let previousOverflow = "";
@@ -127,14 +126,12 @@ export function mountHomeInteractions(root: HTMLElement, language:"fr"|"en"="fr"
     focusAfterClose = link;
     q("#dialog-title").textContent = ui(service.titre);
     q("#dialog-description").textContent = ui(service.texte);
-    q("#dialog-points").replaceChildren(...(selectedService === "hygiene"
-      ? hygieneTopics.map(topic => {
+    q("#dialog-points").replaceChildren(...serviceTopics[selectedService].map(topic => {
         const anchor = document.createElement("a");
         anchor.textContent = ui(topic.label);
-        anchor.href = `/${language}/hygiene-institutionnelle#${topic.id}`;
+        anchor.href = `/${language}${topic.href}`;
         return anchor;
-      })
-      : points[index].map(text => { const span = document.createElement("span"); span.textContent = ui(text); return span; })));
+      }));
     q<HTMLAnchorElement>("#dialog-page").href = "/"+language+service.lien;
     dialog.setAttribute("aria-labelledby", "dialog-title");
     previousOverflow = document.body.style.overflow;

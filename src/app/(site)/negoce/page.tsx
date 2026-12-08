@@ -5,6 +5,7 @@ import PageSections from "@/components/PageSections";
 import { pageValues, productList } from "@/lib/cms";
 import ProductCatalog from "@/components/ProductCatalog";
 import {publicProduct} from "@/content/product-catalog";
+import {marqueValide} from "@/content/products";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -18,7 +19,9 @@ const baseMetadata: Metadata = {
 
 
 
-export default async function Negoce() {
+export default async function Negoce({searchParams}:{searchParams:Promise<{marque?:string|string[]}>}) {
+  const {marque}=await searchParams;
+  const initialBrand=typeof marque==="string"&&marqueValide(marque)?marque:"";
   const values = await pageValues("negoce");
   const produits = await productList();
   const prefix="/"+await siteLanguage();
@@ -39,7 +42,7 @@ const commodites = [
       />
 <section className="sec">
         <div className="wrap">
-          <ProductCatalog products={produits.map(publicProduct)} prefix={prefix} />
+          <ProductCatalog key={initialBrand} products={produits.map(publicProduct)} prefix={prefix} initialBrand={initialBrand} />
           <div className="partners rvs">
             <div className="pan" id="nalco" style={{ ["--g" as string]: "linear-gradient(90deg,#1B2E78,#1AB5E8)" }}>
               <div className="brand">{t("f003", "NALCO")}<small>{t("f004", "Nalco Water · traitement des eaux industrielles")}</small>

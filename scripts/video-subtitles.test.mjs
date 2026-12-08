@@ -7,11 +7,23 @@ import ts from 'typescript';
 const exports={};
 const compiled=ts.transpileModule(fs.readFileSync('src/content/video-subtitles.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
 vm.runInNewContext(compiled,{exports,URL});
-const {englishSubtitlesForVideo,sia2026VideoUrl,presentationVideoUrl}=exports;
+const {englishSubtitlesForVideo,sia2026VideoUrl,presentationVideoUrl,siteVideoSource,siteVideoRewrites}=exports;
 const films=[
   {url:sia2026VideoUrl,path:'/subtitles/epureau-sia-2026.en.vtt',duration:176.768,lastSpeech:150},
   {url:presentationVideoUrl,path:'/subtitles/epureau-presentation.en.vtt',duration:152.768,lastSpeech:140},
 ];
+
+test('same-origin media routes only proxy the two approved films',()=>{
+  assert.equal(siteVideoRewrites.length,2);
+  for(const film of films){
+    const local=siteVideoSource(film.url);
+    assert.match(local,/^\/videos\/epureau-[a-z0-9-]+\.mp4$/);
+    assert.equal(siteVideoSource(film.url+'?download=1'),local);
+    assert.equal(siteVideoRewrites.find(route=>route.source===local).destination,film.url);
+    const other=film.url.replace('rfeqcidlnvpbabuuiozp.supabase.co','example.com');
+    assert.equal(siteVideoSource(other),other);
+  }
+});
 
 test('subtitles belong to the original film, including when the CMS uses a query string',()=>{
   for(const film of films){
