@@ -39,14 +39,18 @@ Les données sont conservées dans .local/admin.json et les médias dans .local/
 ## Publier un contenu
 
 1. Choisir la rubrique puis le contenu.
-2. Modifier les champs. Les URL d’images peuvent être remplacées par un téléversement.
+2. Modifier les champs. Pour une image, cliquer **Importer une photo** ou **Remplacer l’image**, puis choisir un fichier sur son téléphone ou ordinateur. Sur ordinateur, le glisser-déposer dans le cadre fonctionne aussi.
 3. Enregistrer le brouillon.
 4. Ouvrir Aperçu. La barre orange confirme que seuls les utilisateurs autorisés voient les brouillons.
-5. Cliquer Publier. La version publique est mise à jour sans redéploiement.
+5. Cliquer **Enregistrer et publier**. La version publique est mise à jour sans redéploiement. Ce bouton permet aussi de publier directement après une modification, sans enregistrer séparément le brouillon.
 
 Un message de conflit empêche d’écraser une modification faite par un autre administrateur. Recharger alors le contenu et reporter les changements.
 
-Les photos et PDF sont limités à 4 Mo chacun pour maîtriser le stockage et rester compatibles avec les fonctions d’hébergement. Les vidéos restent hébergées sur un service vidéo ou derrière une URL de fichier HTTPS ; elles ne consomment pas le quota de téléversement d’images.
+Les photos JPG, PNG et WebP peuvent peser jusqu’à **25 Mo avant optimisation**. Les grandes photos sont réduites sur l’appareil, en conservant leurs proportions et la transparence, avant l’envoi (côté long de 2 400 pixels au maximum). Les fichiers envoyés au serveur restent limités à 4 Mo, et les PDF à 4 Mo sans conversion. Une photo HEIC peut être convertie si le navigateur sait la lire ; sinon un message invite à choisir une copie JPG ou PNG. Les vidéos restent hébergées sur un service vidéo ou derrière une URL de fichier HTTPS ; elles ne consomment pas le quota de téléversement d’images.
+
+L’aperçu et la progression montrent l’état de l’import. **Annuler l’import** conserve l’image précédente ; en cas d’erreur, **Réessayer l’import** permet de relancer l’envoi. Attendre « Image prête » avant d’enregistrer. Les boutons de publication sont bloqués pendant l’envoi. **Annuler le remplacement** restaure l’image précédente dans le formulaire ; enregistrer ou publier ensuite pour appliquer ce retour.
+
+**Choisir dans la bibliothèque** permet de rechercher et réutiliser les photos importées et celles des contenus existants. Cette sélection ne publie pas le contenu automatiquement. Dans la Médiathèque, une seule photo est demandée : son aperçu est mis à jour avec elle. L’import de plusieurs photos prépare des brouillons à compléter et publier. Les adresses d’images restent accessibles sous **Utiliser une adresse d’image** pour les besoins avancés.
 
 ## Comptes et accès
 

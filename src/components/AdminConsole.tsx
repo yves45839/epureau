@@ -1,6 +1,8 @@
 "use client";
 import AdminReply from "./AdminReply";
 import AdminProductList from "./AdminProductList";
+import {AdminUploads,useAdminUploads} from "./AdminUploads";
+import {imageAccept,prepareImage,uploadAdminFile} from "./admin-image-upload";
 import Link from "next/link";
 import ContentField from "./AdminContentField";
 import AdminEnglish from "./AdminEnglish";
@@ -10,7 +12,7 @@ import AdminAudience from "./AdminAudience";
 import AdminDashboard from "./AdminDashboard";
 import Icon from "./Icon";
 import {customPagePath,validPageSlug,emptyBlock} from "@/content/page-builder";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Identity } from "@/lib/auth";
 import type { Entry } from "@/lib/admin-store";
 import type { CustomerRequest } from "@/lib/admin-requests";
@@ -36,12 +38,18 @@ async function request(url:string,body?:unknown){
  const json=await result.json();if(!result.ok)throw new Error(json.message||"Opération impossible.");return json;
 }
 export default function AdminConsole({user,initial,local}:{user:Identity;initial:Payload;local:boolean}){
+ return <AdminUploads><AdminConsoleBody user={user} initial={initial} local={local}/></AdminUploads>;
+}
+function AdminConsoleBody({user,initial,local}:{user:Identity;initial:Payload;local:boolean}){
+ const {isBusy}=useAdminUploads();
  const [creatingPage,setCreatingPage]=useState(false);
  const [section,setSection]=useState("dashboard"),[payload,setPayload]=useState(initial),[selected,setSelected]=useState<Entry<Document>|null>(null);
  const [menu,setMenu]=useState(false);
  const [loading,setLoading]=useState(false),[error,setError]=useState(""),[search,setSearch]=useState(""),[status,setStatus]=useState(""),[month,setMonth]=useState(""),[dirty,setDirty]=useState(false),[jours,setJours]=useState(30);
  useEffect(()=>{document.body.style.overflow=menu?"hidden":"";return()=>{document.body.style.overflow="";};},[menu]);
+ useEffect(()=>{const leave=(e:BeforeUnloadEvent)=>{if(dirty||isBusy()){e.preventDefault();e.returnValue="";}};window.addEventListener("beforeunload",leave);return()=>window.removeEventListener("beforeunload",leave);},[dirty,isBusy]);
  async function open(next:string,saved=false){
+  if(isBusy()){setError("Une image est en cours d’import. Attendez la fin ou annulez l’import avant de changer de rubrique.");return;}
   if(dirty&&!saved&&!confirm("Quitter sans enregistrer vos modifications ?"))return;
   setLoading(true);setError("");setDirty(false);setSelected(null);setSearch("");
   try{const data=await request("/api/admin/content?section="+next+(next==="audience"?"&jours="+jours:""));setPayload(data);setSection(next);}catch(e){setError((e as Error).message);}finally{setLoading(false);}
@@ -49,8 +57,9 @@ export default function AdminConsole({user,initial,local}:{user:Identity;initial
  const requests=(section==="dashboard"||section==="requests"?payload.data:[]) as Entry<CustomerRequest>[];
  const filtered=requests.filter(({value:r})=>(!status||r.statut===status)&&(!month||r.cree_le.startsWith(month))&&[r.nom,r.societe,r.objet,r.email,r.besoin].join(" ").toLowerCase().includes(search.toLowerCase()));
  const rows=payload.data as Entry<Document>[];
- function choose(row:Entry<Document>){if(dirty&&!confirm("Quitter sans enregistrer vos modifications ?"))return;setSelected(row);setDirty(Boolean(customPagePath(row.key)&&row.revision===0));}
+ function choose(row:Entry<Document>){if(isBusy()){setError("Attendez la fin de l’import avant de changer de contenu.");return;}if(dirty&&!confirm("Quitter sans enregistrer vos modifications ?"))return;setSelected(row);setDirty(Boolean(customPagePath(row.key)&&row.revision===0));}
  function create(){
+  if(isBusy()){setError("Attendez la fin de l’import avant d’ajouter un contenu.");return;}
   if(section==="pages"){setCreatingPage(true);return;}
   const key=section==="users"?"":crypto.randomUUID();
   choose({key,revision:0,updated:"",value:{title:"Nouveau contenu",draft:section==="media"?{type:"photo"}:section==="announcements"?{category:"Actualité"}:{},published:null,order:rows.length}});
@@ -115,33 +124,48 @@ function RequestCard({row,team,onSaved}:{row:Entry<CustomerRequest>;team:{id:str
  return <article className="admin-card"><div className="admin-row"><div><span className="admin-kicker">{d.source==="reclamation"?"Réclamation client":"Demande de cotation"}</span><h2>{d.societe}</h2><p>{d.nom} · <a href={"mailto:"+d.email}>{d.email}</a> {d.telephone&&"· "+d.telephone}</p></div><span className={"admin-badge "+d.statut}>{labels[d.statut]}</span></div><small>{new Date(d.cree_le).toLocaleString("fr-FR")}</small><h3>{d.objet}</h3><p className="admin-request-text">{d.besoin}</p><form onSubmit={submit}><fieldset disabled={busy}><div className="admin-filters"><label>Statut<select name="statut" defaultValue={d.statut}>{Object.entries(labels).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><label>Affecter à<select name="assigned" defaultValue={d.assigned}><option value="">Non affectée</option>{team.map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></label></div><label>Note interne<textarea name="note" rows={2} maxLength={4000} placeholder="Compte rendu de l’échange, prochaine action…" /></label><button className="admin-button">{busy?"Enregistrement…":"Enregistrer le suivi"}</button></fieldset></form>{error&&<p role="alert" className="admin-error">{error}</p>}<AdminReply requestKey={row.key} email={d.email} subject={d.objet} /><details><summary>Historique ({d.history.length})</summary>{d.history.map((h,i)=><p key={i}><b>{h.actor}</b> · {new Date(h.date).toLocaleString("fr-FR")}<br />{h.message}</p>)}</details></article>;
 }
 function DocumentEditor({section,row,fields,page,onSaved,onDeleted,onDirty}:{section:string;row:Entry<Document>;fields:Field[];page?:string;onSaved:(row:Entry<Document>)=>void;onDeleted:()=>void;onDirty:(dirty:boolean)=>void}){
+ const {pending,isBusy}=useAdminUploads();
  const [translating,setTranslating]=useState(false);
  const [data,setData]=useState<ContentData>({...row.value.draft}),[title,setTitle]=useState(row.value.title),[order,setOrder]=useState(row.value.order),[filter,setFilter]=useState(""),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[error,setError]=useState(""),[dirty,setDirty]=useState(Boolean(customPagePath(row.key)&&row.revision===0));
  useEffect(()=>{const leave=(e:BeforeUnloadEvent)=>{if(dirty){e.preventDefault();e.returnValue="";}};window.addEventListener("beforeunload",leave);return()=>window.removeEventListener("beforeunload",leave);},[dirty]);
- function change(key:string,value:string){setData(old=>({...old,[key]:value}));setDirty(true);onDirty(true);}
+ function change(key:string,value:string){setData(old=>({...old,[key]:value,...(section==="media"&&old.type==="photo"&&key==="url"?{image:value}:{})}));setDirty(true);onDirty(true);setMessage("");}
  async function act(action:string){
-  if(translating)return;
+  if(translating||isBusy())return;
   if((action==="delete"||action==="unpublish")&&!confirm(action==="delete"?"Retirer ce contenu du site ?":"Retirer la version publiée ?"))return;
   setBusy(true);setError("");setMessage("");
   try{const result=await request("/api/admin/content",{section,key:row.key,revision:row.revision,title,order,data:pruneEnglish(data,fields,section),action});setDirty(false);onDirty(false);if(action==="delete"){onDeleted();return;}onSaved(result.record);setMessage(action==="publish"?"Modifications publiées.":action==="unpublish"?"Contenu retiré du site.":"Brouillon enregistré.");}
   catch(e){setError((e as Error).message);}finally{setBusy(false);}
  }
 
+ const locked=busy||translating||pending>0;
  const preview=page||customPagePath(row.key)||({announcements:"/",projects:"/ingenierie/nos-realisations/"+encodeURIComponent(row.key),products:"/negoce/"+encodeURIComponent(row.key),media:"/mediatheque",brochures:"/mediatheque",blog:"/blog",settings:"/"} as Record<string,string>)[section];
- return <div className="admin-card admin-editor"><div className="admin-row"><h2>{row.value.title}</h2><span className="admin-badge">{dirty?"Non enregistré":section==="products"&&row.value.hidden?"Masqué sur le site":row.value.published?"Version publiée":"Brouillon"}</span></div><p className="admin-info">Enregistrez votre brouillon, vérifiez l’aperçu, puis publiez.</p><div className="admin-editor-actions"><button className="admin-button secondary" disabled={busy||translating} onClick={()=>act("save")}>Enregistrer le brouillon</button><a className={"admin-button secondary "+(dirty?"disabled":"")} aria-disabled={dirty} onClick={e=>{if(dirty)e.preventDefault();}} href={"/api/admin/preview?path="+encodeURIComponent(preview)} target="_blank" rel="noreferrer">Aperçu FR ↗</a><a className={"admin-button secondary "+(dirty?"disabled":"")} aria-disabled={dirty} onClick={e=>{if(dirty)e.preventDefault();}} href={"/api/admin/preview?lang=en&path="+encodeURIComponent(preview)} target="_blank" rel="noreferrer">Aperçu EN ↗</a><button className="admin-button" disabled={busy||translating} onClick={()=>act("publish")}>{section==="products"&&row.value.hidden?"Publier en restant masqué":"Publier"}</button></div>{message&&<p role="status" className="admin-success">{message}</p>}{error&&<p role="alert" className="admin-error">{error}</p>}
+ return <div className="admin-card admin-editor"><div className="admin-row"><h2>{row.value.title}</h2><span className="admin-badge">{pending?"Import en cours…":dirty?"Non enregistré":section==="products"&&row.value.hidden?"Masqué sur le site":row.value.published?"Version publiée":"Brouillon"}</span></div><p className="admin-info">Les images choisies restent dans votre brouillon. « Enregistrer et publier » applique vos modifications sur le site. Vous pouvez aussi enregistrer un brouillon et vérifier l’aperçu.</p><div className="admin-editor-actions"><button className="admin-button secondary" disabled={locked} onClick={()=>act("save")}>Enregistrer le brouillon</button><a className={"admin-button secondary "+(dirty||locked?"disabled":"")} aria-disabled={dirty||locked} onClick={e=>{if(dirty||locked)e.preventDefault();}} href={"/api/admin/preview?path="+encodeURIComponent(preview)} target="_blank" rel="noreferrer">Aperçu FR ↗</a><a className={"admin-button secondary "+(dirty||locked?"disabled":"")} aria-disabled={dirty||locked} onClick={e=>{if(dirty||locked)e.preventDefault();}} href={"/api/admin/preview?lang=en&path="+encodeURIComponent(preview)} target="_blank" rel="noreferrer">Aperçu EN ↗</a><button className="admin-button" disabled={locked} onClick={()=>act("publish")}>{section==="products"&&row.value.hidden?"Publier en restant masqué":"Enregistrer et publier"}</button></div>{message&&<p role="status" className="admin-success">{message}</p>}{error&&<p role="alert" className="admin-error">{error}</p>}
  <fieldset disabled={busy||translating}><div className="admin-filters"><label>Titre dans la liste<input value={title} onChange={e=>{setTitle(e.target.value);setDirty(true);onDirty(true);}} maxLength={200} /></label>{!["pages","settings"].includes(section)&&<label>Ordre d’affichage<input type="number" min="0" max="9999" value={order} onChange={e=>{setOrder(Number(e.target.value));setDirty(true);onDirty(true);}} /></label>}</div>
  {section!=="pages"&&fields.length>15&&<label>Filtrer les champs<input value={filter} onChange={e=>setFilter(e.target.value)} placeholder="Titre, texte, image…" /></label>}
- {section!=="pages"&&fields.filter(f=>[f.label,data[f.key]].join(" ").toLowerCase().includes(filter.toLowerCase())).map(field=><ContentField key={field.key} field={field} value={data[field.key]??""} onChange={v=>change(field.key,v)} />)}
+ {section!=="pages"&&fields.filter(f=>!(section==="media"&&data.type==="photo"&&f.key==="image")).filter(f=>[f.label,data[f.key]].join(" ").toLowerCase().includes(filter.toLowerCase())).map(field=><ContentField key={field.key} field={section==="media"&&data.type==="photo"&&field.key==="url"?{...field,type:"image",label:"Photo de la médiathèque"}:field} value={data[field.key]??""} onChange={v=>change(field.key,v)} />)}
  {section==="pages"&&<><p className="admin-info">Adresse : <a href={preview} target="_blank" rel="noreferrer">{preview}</a></p>{customPagePath(row.key)&&<label>Afficher un lien dans le pied de page<select value={data.__navigation||"non"} onChange={e=>change("__navigation",e.target.value)}><option value="oui">Oui</option><option value="non">Non</option></select></label>}<PageBuilder page={row.key} data={data} fields={fields} onChange={change} /></>}
- </fieldset><fieldset disabled={busy}><AdminEnglish data={data} fields={fields} section={section} onChange={value=>change("__en",value)} onBusy={setTranslating} /></fieldset><div className="admin-danger">{(section!=="settings"&&(section!=="pages"||customPagePath(row.key)))&&<><button disabled={busy||translating} onClick={()=>act("unpublish")}>Dépublier</button><button disabled={busy||translating} onClick={()=>act("delete")}>Supprimer ce contenu</button></>}</div></div>;
+ </fieldset><fieldset disabled={busy}><AdminEnglish data={data} fields={fields} section={section} onChange={value=>change("__en",value)} onBusy={setTranslating} /></fieldset><div className="admin-danger">{(section!=="settings"&&(section!=="pages"||customPagePath(row.key)))&&<><button disabled={locked} onClick={()=>act("unpublish")}>Dépublier</button><button disabled={locked} onClick={()=>act("delete")}>Supprimer ce contenu</button></>}</div></div>;
 }
 function BulkUpload({section,onDone}:{section:string;onDone:()=>void}){
- const [busy,setBusy]=useState(false),[message,setMessage]=useState("");
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[progress,setProgress]=useState(0);
+ const {begin}=useAdminUploads(),operation=useRef<{controller:AbortController;finish:()=>void}|null>(null);
+ useEffect(()=>()=>{operation.current?.controller.abort();operation.current?.finish();},[]);
  async function upload(files:FileList|null){
- if(!files?.length||busy)return;setBusy(true);setMessage("");let count=0;
- try{for(const file of Array.from(files)){const form=new FormData();form.set("file",file);const r=await fetch("/api/admin/upload",{method:"POST",body:form});const result=await r.json();if(!r.ok)throw new Error(result.message);const title=file.name.replace(/\.[^.]+$/,"");await request("/api/admin/content",{section,key:crypto.randomUUID(),revision:0,action:"save",title,data:section==="media"?{title,type:"photo",url:result.url,image:result.url,album:"À classer",description:""}:{title,url:result.url,description:""}});count++;}onDone();}catch(e){setMessage(count+" fichier(s) enregistré(s). "+(e as Error).message);}finally{setBusy(false);}
+  if(!files?.length||operation.current)return;
+  const batch=Array.from(files),controller=new AbortController(),finish=begin();operation.current={controller,finish};setBusy(true);setMessage("");setProgress(0);let count=0;
+  try{
+   for(const [index,file] of batch.entries()){
+    controller.signal.throwIfAborted();setMessage("Préparation "+(index+1)+"/"+batch.length+" · "+file.name);
+    const prepared=section==="media"?(await prepareImage(file,controller.signal)).file:file;
+    const result=await uploadAdminFile(prepared,controller.signal,percent=>setProgress(Math.round((index+percent/100)/batch.length*100)));
+    controller.signal.throwIfAborted();const title=file.name.replace(/\.[^.]+$/,"");
+    await request("/api/admin/content",{section,key:crypto.randomUUID(),revision:0,action:"save",title,data:section==="media"?{title,type:"photo",url:result.url,image:result.url,album:"À classer",description:""}:{title,url:result.url,description:""}});count++;
+   }
+   finish();operation.current=null;onDone();
+  }catch(e){setMessage(count+" fichier(s) enregistré(s). "+(controller.signal.aborted?"Import annulé.":(e as Error).message));}
+  finally{finish();operation.current=null;setBusy(false);}
  }
- return <div className="admin-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();upload(e.dataTransfer.files);}}><b>{busy?"Import en cours…":"Glissez vos fichiers ici"}</b><p>Import multiple en brouillon</p><input aria-label="Importer plusieurs fichiers" type="file" multiple accept={section==="brochures"?"application/pdf":"image/jpeg,image/png,image/webp"} disabled={busy} onChange={e=>upload(e.target.files)} />{message&&<p role="status">{message}</p>}</div>;
+ return <div className="admin-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();void upload(e.dataTransfer.files);}}><b>{busy?"Import en cours…":"Glissez vos fichiers ici"}</b><p>{section==="media"?"Photos jusqu’à 25 Mo · réduction automatique · import en brouillon":"PDF jusqu’à 4 Mo · import en brouillon"}</p><input aria-label="Importer plusieurs fichiers" type="file" multiple accept={section==="brochures"?"application/pdf":imageAccept} disabled={busy} onChange={e=>{const files=e.target.files;void upload(files);e.target.value="";}} />{busy&&<><progress max={100} value={progress} aria-label="Progression des imports"/><button type="button" className="admin-button secondary" onClick={()=>operation.current?.controller.abort()}>Annuler l’import</button></>}{message&&<p role="status">{message}</p>}</div>;
 }
 function UserEditor({row,onSaved,onDirty}:{row:Entry<Document>;onSaved:()=>void;onDirty:(dirty:boolean)=>void}){
  const value=row.value as unknown as {email?:string;name?:string;role?:string;active?:boolean;demande?:boolean;cree_le?:string};
