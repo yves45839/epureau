@@ -7,6 +7,7 @@ import "./editorial.css";
 import "./customer.css";
 import "./cms-public.css";
 import "./typography.css";
+import "./search-navigation.css";
 
 // Polices auto-hébergées (fichiers dans src/fonts) : pas d'appel à Google Fonts,
 // donc pas de requête externe côté visiteur ni de dépendance au réseau au build.

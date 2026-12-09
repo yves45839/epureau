@@ -20,7 +20,7 @@ export default async function Mediatheque({searchParams}: {searchParams: Promise
  return <PageSections page="mediatheque" values={values}>
 <PageHeader fil={["Médiathèque"]} titre={t("f001","Photos de chantiers, films institutionnels et documentation")} lead={t("f002","Découvrez nos réalisations et nos documents de présentation.")} />
 <section className="sec"><div className="wrap"><h2 id="videos"><UiText text="Galerie vidéos" /></h2><div className="cms-videos">{media.filter(m=>m.type==="video").map(m=><article key={m.id}><MediaVideo url={m.url} image={m.image} title={m.title} /><h3>{m.title}</h3><p>{m.description}</p></article>)}</div><h2 id="brochures"><UiText text="Brochures" /></h2><div className="docs">{brochures.map(({key,data})=><article className="doc" key={key}><div><h3>{data.title}</h3><p>{data.description}</p></div>{data.url?<a className="btn btn-primary" href={"/api/brochures/"+key} target="_blank" rel="noreferrer"><UiText text="Télécharger le PDF" /></a>:<span><UiText text="Document à venir" /></span>}</article>)}</div></div></section>
-<section className="sec alt"><div className="wrap"><SectionHead eyebrow={t("f005","Galerie photos")} titre={t("f006","Nos chantiers et nos installations")} lead={t("f007","Terrassement, pose des cuves, équipements de process et unités en service.")} />{project && <h3>{project.nom}</h3>}<Galerie items={photos} /></div></section>
+<section className="sec alt" id="photos"><div className="wrap"><SectionHead eyebrow={t("f005","Galerie photos")} titre={t("f006","Nos chantiers et nos installations")} lead={t("f007","Terrassement, pose des cuves, équipements de process et unités en service.")} />{project && <h3>{project.nom}</h3>}<Galerie items={photos} /></div></section>
 <BandeAppel />
 </PageSections>;
 }

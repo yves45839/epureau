@@ -56,13 +56,13 @@ const canPreview=cache(async(section:string)=>{
  if(!storeConfigured() || !(await draftMode()).isEnabled)return false;
  const user=await currentUser();return Boolean(user&&may(user.role,section));
 });
-export async function publishedDocuments(section:string,allowPreview=true):Promise<{key:string;data:ContentData}[]> {
+export async function publishedDocuments(section:string,allowPreview=true,languageOverride?:"fr"|"en"):Promise<{key:string;data:ContentData}[]> {
  let docs:Entry<Document>[];
  try { docs=storeConfigured()?await cachedDocuments(section):seeds(section); }
  catch { console.error("[cms] Lecture indisponible");docs=section==="products"?[]:seeds(section); }
  const preview=allowPreview&&await canPreview(section);
  if(preview)docs=await editableDocuments(section);
- const language=await siteLanguage();
+ const language=languageOverride??await siteLanguage();
  return docs.filter(doc=>!doc.value.deleted && (preview||(doc.value.published && (section!=="products"||!productHidden(doc.value))))).map(doc=>{
   const value=["pages","settings"].includes(section)?updatedIndustryDocument(doc.key,doc.value):doc.value;
   const data=preview?value.draft:value.published!;

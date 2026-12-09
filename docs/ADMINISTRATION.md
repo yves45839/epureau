@@ -1,5 +1,13 @@
 # Administration EPUREAU Côte d’Ivoire
 
+## Recherche avec suggestions
+
+Dans les rubriques de contenu, saisir un nom, une référence ou une marque dans **Rechercher**. Les suggestions permettent d’ouvrir directement le contenu à modifier. Les accents et les majuscules n’empêchent pas la recherche. Les demandes clients et la bibliothèque d’images proposent également des suggestions. Les éléments masqués et les brouillons restent accessibles dans l’administration selon les droits du compte.
+
+Sur le site, le bouton en forme de loupe ouvre la recherche des pages, produits et réalisations publiés, ainsi que des articles lorsque le blog est actif. Les suggestions apparaissent à partir de deux caractères. Les produits masqués, les brouillons et les liens des fiches techniques protégées ne sont pas proposés. La recherche respecte la langue française ou anglaise choisie. Le catalogue conserve ses filtres de marque et de catégorie lors de la recherche.
+
+Cliquer une suggestion, ou utiliser les flèches du clavier puis **Entrée**. **Échap** ferme la liste. Les onglets du site affichent leurs sous-menus au survol sur ordinateur ; les boutons à chevron les ouvrent au clic sur téléphone ou au clavier. Le menu Réalisations donne accès à chaque fiche projet et le menu Produits aux catalogues NALCO et ECOLAB filtrés.
+
 ## Annonces et vidéo de l’accueil
 
 - **Annonces d’accueil** : créer une annonce, choisir Actualité, Recrutement ou Événement, renseigner son titre et son texte. Le lien et les dates sont facultatifs. Le dernier jour d’affichage est inclus, selon l’heure d’Abidjan. Enregistrer conserve un brouillon privé ; Publier affiche l’annonce sous le visuel principal. Dépublier la retire. L’ordre d’affichage suit le nombre saisi dans l’éditeur. La rubrique est accessible aux administrateurs et éditeurs.

@@ -1,5 +1,8 @@
 "use client";
 
+import SearchSuggestions from "./SearchSuggestions";
+import {searchEntries} from "@/content/search";
+import {useRouter} from "next/navigation";
 import {useState} from "react";
 import type {Product} from "@/content/admin-types";
 import {filterProducts, productCategory} from "@/content/product-catalog";
@@ -8,13 +11,14 @@ import {useUi} from "./UiText";
 import ProductCards from "./ProductCards";
 
 export default function ProductCatalog({products, prefix = "", initialBrand = ""}:{products:Product[];prefix?:string;initialBrand?:string}) {
-  const ui=useUi();
+  const ui=useUi(),router=useRouter();
   const [search,setSearch]=useState("");
   const [brand,setBrand]=useState(initialBrand);
   const [category,setCategory]=useState("");
   const [limit,setLimit]=useState(36);
   const categories=[...new Set(products.filter(p=>!brand||p.marque===brand).map(productCategory))];
   const visible=filterProducts(products,search,brand,category);
+  const suggestions=searchEntries(visible.map(product=>({key:product.slug,label:product.nom,detail:product.marque+" · "+ui(productCategory(product)),href:prefix+"/negoce/"+encodeURIComponent(product.slug),text:[product.reference,product.usage,product.texte,product.secteurs].join(" ")})),search);
   const displayed=visible.slice(0,limit);
   const groups=[...new Set(displayed.map(productCategory))];
   return <div className="product-catalog" id="catalogue">
@@ -22,7 +26,7 @@ export default function ProductCatalog({products, prefix = "", initialBrand = ""
     <h2 className="title">{ui("La solution adaptée à votre activité")}</h2>
     <p className="lead">{ui("Explorez nos produits par marque et par catégorie. Consultez une fiche produit ou demandez un devis personnalisé.")}</p>
     <div className="catalog-filters" role="search" aria-label={ui("Filtrer les produits")}>
-      <label>{ui("Rechercher un produit")}<input type="search" value={search} onChange={e=>{setSearch(e.target.value);setLimit(36);}} placeholder={ui("Nom, référence, application…")} /></label>
+      <SearchSuggestions label={ui("Rechercher un produit")} value={search} onChange={value=>{setSearch(value);setLimit(36);}} options={suggestions} onSelect={option=>{if(option.href)router.push(option.href);}} placeholder={ui("Nom, référence, application…")} empty={ui("Aucun résultat.")}/>
       <label>{ui("Marque")}<select value={brand} onChange={e=>{setBrand(e.target.value);setCategory("");setLimit(36);}}><option value="">{ui("Toutes les marques")}</option>{marquesProduits.filter(m=>m===brand||products.some(p=>p.marque===m)).map(m=><option key={m} value={m}>{ui(m)}</option>)}</select></label>
       <label>{ui("Catégorie")}<select value={category} onChange={e=>{setCategory(e.target.value);setLimit(36);}}><option value="">{ui("Toutes les catégories")}</option>{categories.map(c=><option key={c} value={c}>{ui(c)}</option>)}</select></label>
     </div>

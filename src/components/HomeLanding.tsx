@@ -15,6 +15,9 @@ import {pageLayout} from "@/content/page-builder";
 import { useEffect, useRef } from "react";
 import { realisations as defaultProjects, societe as defaultCompany } from "@/content/site";
 import {projectPath,projectName} from "@/content/projects";
+import DropdownNavigation from "./DropdownNavigation";
+import SiteSearch from "./SiteSearch";
+import {siteNavigation} from "@/content/navigation";
 import HomeQuoteForm from "./HomeQuoteForm";
 import { mountHomeInteractions } from "./homeInteractions";
 
@@ -29,6 +32,7 @@ export default function HomeLanding({ content = {}, realisations = defaultProjec
     const builtIn=(homeEnglishFields as Record<string,{source:string;text:string}>)[id];
     return language==="en"&&builtIn?.source===source?builtIn.text:ui(source);
   };
+  const navItems=siteNavigation(realisations,[t("f004","Nos métiers"),t("f005","Produits"),t("f006","Réalisations"),t("f007","À propos"),t("f008","Carrière")]);
   const enabled = new Set(pageLayout("accueil",content).sections.filter(s=>s.type==="builtin").map(s=>s.source));
   const sectionLink = (id:string,source:string,fallback:string) => enabled.has(source)?"#"+id:fallback;
 const slides = [
@@ -48,11 +52,11 @@ const slides = [
   <header className="site-header">
     <div className="shell header-inner">
       <a className="brand" href={sectionLink("accueil","section-1","/")} aria-label={ui("EPUREAU Côte d’Ivoire — Accueil")}><Image loading="eager" sizes="180px" src={t("f002", "/images/logo.png")} width="560" height="162" alt={t("f003", "EPUREAU Côte d’Ivoire")} /></a>
-      <nav className="desktop-nav" aria-label={ui("Navigation principale")}><a href={sectionLink("metiers","section-3","/ingenierie/notre-expertise")}>{t("f004", "Nos métiers")}</a><a href={sectionLink("metiers","section-3","/ingenierie/notre-expertise")} data-detail="produits">{t("f005", "Produits")}</a><a href={sectionLink("realisations","section-4","/ingenierie/nos-realisations")}>{t("f006", "Réalisations")}</a><Link href="/a-propos">{t("f007", "À propos")}</Link><Link href="/carriere">{t("f008", "Carrière")}</Link></nav>
+      <DropdownNavigation items={navItems} className="desktop-nav"/><SiteSearch/>
       <a className="button header-contact" href={sectionLink("contact","section-6","/contact")}>{t("f009", "Demander une cotation")}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <button className="menu-toggle" aria-label={ui("Ouvrir le menu")} aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
-    <nav id="mobile-menu" className="mobile-nav" aria-label={ui("Navigation mobile")} hidden><a href={sectionLink("metiers","section-3","/ingenierie/notre-expertise")}>{t("f010", "Nos métiers")}</a><a href={sectionLink("metiers","section-3","/ingenierie/notre-expertise")} data-detail="produits">{t("f011", "Produits")}</a><a href={sectionLink("realisations","section-4","/ingenierie/nos-realisations")}>{t("f012", "Réalisations")}</a><Link href="/a-propos">{t("f013", "À propos")}</Link><Link href="/carriere">{t("f014", "Carrière")}</Link><a href={sectionLink("contact","section-6","/contact")}>{t("f015", "Demander une cotation")}</a><Link href="/reclamation-client">{t("f016", "Réclamation client")}</Link></nav>
+    <div id="mobile-menu" className="mobile-nav" hidden><DropdownNavigation items={navItems} mobile/><Link href="/contact">{t("f015", "Demander une cotation")}</Link><Link href="/reclamation-client">{t("f016", "Réclamation client")}</Link></div>
   </header>
 
   <main id="contenu"><PageSections page="accueil" values={content}>

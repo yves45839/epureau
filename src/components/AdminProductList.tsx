@@ -1,4 +1,5 @@
 "use client";
+import {matchesSearch,adminSearchText} from "@/content/search";
 import {useState} from "react";
 import type {Document} from "@/content/admin-types";
 import type {Entry} from "@/lib/admin-store";
@@ -9,7 +10,7 @@ export default function AdminProductList({rows,search,selected,dirty,onChoose,on
   const [checked,setChecked]=useState<string[]>([]),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[error,setError]=useState("");
   const products=rows.filter(row=>!row.value.deleted);
   const brands=[...new Set(products.map(row=>row.value.draft.marque).filter(Boolean))].sort();
-  const visible=products.filter(row=>(!brand||row.value.draft.marque===brand)&&(!visibility||(visibility==="hidden"?productHidden(row.value):visibility==="published"?Boolean(row.value.published)&&!productHidden(row.value):!row.value.published))&&[row.value.title,row.value.draft.nom,row.value.draft.reference,row.value.draft.marque].join(" ").toLocaleLowerCase("fr").includes(search.toLocaleLowerCase("fr")));
+  const visible=products.filter(row=>(!brand||row.value.draft.marque===brand)&&(!visibility||(visibility==="hidden"?productHidden(row.value):visibility==="published"?Boolean(row.value.published)&&!productHidden(row.value):!row.value.published))&&matchesSearch(adminSearchText(row.key,row.value),search));
   async function changeVisibility(targets:Entry<Document>[],hidden:boolean) {
     if(!targets.length||busy||dirty)return;
     setBusy(true);setMessage("");setError("");

@@ -41,7 +41,7 @@ export function mountHomeInteractions(root: HTMLElement, language:"fr"|"en"="fr"
   });
   on(mobileMenu, "click", event => { if (event.target instanceof Element && event.target.closest("a")) closeMenu(); });
   on(document, "keydown", event => { if ((event as KeyboardEvent).key === "Escape" && !mobileMenu.hidden) { closeMenu(); menuToggle.focus(); } });
-  on(window.matchMedia("(min-width:701px)"), "change", closeMenu);
+  on(window.matchMedia("(min-width:1101px)"), "change", closeMenu);
 
   const cleanupCases = (() => {
   const story = q(".proof-story");

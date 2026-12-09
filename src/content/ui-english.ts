@@ -2,6 +2,7 @@ import pagesEnglish from "./pages-english.json";
 import secondaryEnglish from "./secondary-english.json";
 import homeEnglish from "./home-english.json";
 export const englishUi: Record<string,string> = {
+ "Page":"Page","Aucun résultat.":"No results.",
  "et travaux publics":"and public works", "Nos autres réalisations":"Our other projects", "Procédé":"Process", "Capacité":"Capacity",
  "produit":"product",
  "produits":"products",

@@ -9,14 +9,16 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import ToTop from "@/components/ToTop";
 import BusinessSchema from "@/components/BusinessSchema";
+import {projectList} from "@/lib/cms";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const projects=(await projectList()).map(({slug,nom})=>({slug,nom}));
   return (
     <>
       <a className="skip" href="#contenu">
         <UiText text="Aller au contenu" />
       </a>
-      <LanguageSwitch /><PreviewBanner /><Nav />
+      <LanguageSwitch /><PreviewBanner /><Nav projects={projects}/>
       <main id="contenu">{children}<ServiceQuestions /></main>
       <Footer />
       <ToTop />
